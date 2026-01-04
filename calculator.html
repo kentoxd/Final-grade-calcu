@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Grade Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>Final Grade Calculator</h1>
+        
+
+        <div class="calculator-section">
+            <h2>Enter Your Grades</h2>
+            
+            <div class="input-group">
+                <label for="midterm-grade">Midterm Grade (%)</label>
+                <input type="number" id="midterm-grade" placeholder="Enter your midterm grade" min="0" max="100" step="0.01>
+            </div>
+            
+            <div class="input-group">
+                <label for="class-standing">Final Class Standing (%)</label>
+                <input type="number" id="class-standing" placeholder="Enter your class standing" min="0" max="100" step="1">
+            </div>
+            
+            <div class="input-group">
+                <label for="final-exam">Final Exam (%)</label>
+                <input type="number" id="final-exam" placeholder="Enter your final exam score" min="0" max="100" step="0.1">
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateFinalGrade()">Calculate Final Grade</button>
+        </div>
+        
+        <div class="calculator-section" id="results-section" style="display: none;">
+            <h2>Your Final Grade</h2>
+            
+            <div class="result-display">
+                <div class="result-percentage" id="final-grade">-</div>
+                <div class="result-letter" id="grade-letter">-</div>
+                <div class="result-description" id="grade-description">-</div>
+            </div>
+            
+            <div class="breakdown">
+                <h3>Breakdown</h3>
+                <p><strong>Formula:</strong> FG = (2/3 × (0.5 × CS + 0.5 × FE)) + (1/3 × MG)</p>
+                <div class="breakdown-details" id="breakdown-details"></div>
+            </div>
+        </div>
+        
+        <div class="calculator-section">
+            <h2>Target Grade Calculator</h2>
+            <p>Find out what Final Exam score you need to achieve your target grade</p>
+            
+            <div class="input-group">
+                <label for="target-grade">Target Final Grade (%)</label>
+                <input type="number" id="target-grade" placeholder="e.g., 75" min="50" max="100" step="0.01" value="75">
+            </div>
+            
+            <div class="input-group">
+                <label for="target-midterm">Your Midterm Grade (%)</label>
+                <input type="number" id="target-midterm" placeholder="Enter midterm grade" min="0" max="100" step="0.01">
+            </div>
+            
+            <div class="input-group">
+                <label for="target-cs">Expected Final Class Standing Grade(%)</label>
+                <input type="number" id="target-cs" placeholder="Enter class standing" min="0" max="100" step="0.01">
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateRequiredExam()">Calculate Required Exam Score</button>
+            
+            <div id="target-results" style="display: none;"></div>
+        </div>
+
+        <div class="calculator-section">
+            <h2>Grading Scale</h2>
+            <table class="grading-table">
+                <tr><th>Percentage</th><th>Grade</th><th>Description</th></tr>
+                <tr><td>99-100</td><td>1.00</td><td>Excellent</td></tr>
+                <tr><td>96-98</td><td>1.25</td><td>Superior</td></tr>
+                <tr><td>93-95</td><td>1.50</td><td>Meritorious</td></tr>
+                <tr><td>90-92</td><td>1.75</td><td>Very Good</td></tr>
+                <tr><td>87-89</td><td>2.00</td><td>Good</td></tr>
+                <tr><td>84-86</td><td>2.25</td><td>Very Satisfactory</td></tr>
+                <tr><td>81-83</td><td>2.50</td><td>Satisfactory</td></tr>
+                <tr><td>78-80</td><td>2.75</td><td>Fair</td></tr>
+                <tr><td>75-77</td><td>3.00</td><td>Passing</td></tr>
+                <tr><td>Below 75</td><td>5.00</td><td>Failed</td></tr>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
